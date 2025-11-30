@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment - 100 Smiles Dental Care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2 style="text-align:center;">Book an Appointment</h2>
+
+  <form id="bookingForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Your full name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="Your email" required>
+
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" placeholder="Your phone number" required>
+
+    <label for="service">Select Service:</label>
+    <select id="service" required>
+      <option value="">--Select a Service--</option>
+      <option value="Physical Examination">Physical Examination</option>
+      <option value="Cleanings">Cleanings</option>
+      <option value="X-Rays">X-Rays</option>
+      <option value="Dental Check-Up">Dental Check-Up</option>
+      <option value="Nutritional Guidance">Nutritional Guidance</option>
+      <option value="Blood Tests or Laboratory Work">Blood Tests or Laboratory Work </option>
+    </select>
+
+    <label for="date">Preferred Date:</label>
+    <input type="date" id="date" required>
+
+    <button type="submit">Book Appointment</button>
+  </form>
+
+  <p id="formMessage"></p>
+
+  <!-- JavaScript Validation -->
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // Prevent form from submitting
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let service = document.getElementById("service").value;
+      let date = document.getElementById("date").value;
+
+      let message = "";
+
+      // Validate fields
+      if(name === "" || email === "" || phone === "" || service === "" || date === "") {
+        message = "Please fill in all the fields.";
+      } else if(!/\S+@\S+\.\S+/.test(email)) {
+        message = "Please enter a valid email address.";
+      } else if(!/^\d{8,15}$/.test(phone)) {
+        message = "Please enter a valid phone number.";
+      } else {
+        message = "Your appointment has been booked successfully!";
+        document.getElementById("bookingForm").reset(); // Clear form
+      }
+
+      document.getElementById("formMessage").innerText = message;
+    });
+  </script>
+
+</body>
+</html>
